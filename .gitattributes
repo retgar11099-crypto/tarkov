@@ -1,0 +1,7 @@
+# Assets are committed directly so GitHub Pages receives real binaries (no LFS pointers).
+*.png  -filter -diff -merge -text
+*.jpg  -filter -diff -merge -text
+*.jpeg -filter -diff -merge -text
+*.webp -filter -diff -merge -text
+*.mp4  -filter -diff -merge -text
+*.webm -filter -diff -merge -text

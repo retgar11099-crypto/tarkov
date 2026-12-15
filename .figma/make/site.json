@@ -1,0 +1,12 @@
+{
+  "title": "Escape from Tarkov — выживи и выберись",
+  "language": "ru",
+  "description": "Погрузитесь в Escape from Tarkov: сайт открывается русскоязычным трейлером и знакомит игроков с атмосферой и особенностями игры.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
