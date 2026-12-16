@@ -179,8 +179,8 @@ export default function App() {
               <span className="h-1.5 w-1.5 rounded-full bg-[#9da66c] shadow-[0_0_8px_#9da66c]" />
               Сервера активны
             </span>
-            <a href="#raid" className="cut-button">
-              Войти в рейд
+            <a href="#buy" className="cut-button">
+              Купить игру
             </a>
           </div>
 
@@ -216,11 +216,8 @@ export default function App() {
               <a href="#factions" onClick={closeMenu}>
                 Фракции
               </a>
-              <a href="#buy" onClick={closeMenu}>
-                Купить
-              </a>
-              <a href="#raid" onClick={closeMenu} className="text-[#c4a96a]">
-                Войти в рейд
+              <a href="#buy" onClick={closeMenu} className="text-[#c4a96a]">
+                Купить игру
               </a>
             </div>
           </div>
@@ -468,27 +465,6 @@ export default function App() {
           <p className="mt-6 text-[9px] uppercase tracking-[0.16em] text-[#555953]">
             Сайт неофициальный. Покупка оформляется на стороннем сервисе.
           </p>
-        </div>
-      </section>
-
-      <section id="raid" className="bg-[#0b0d0c] px-5 py-24 text-center md:px-10 lg:py-32">
-        <div className="mx-auto max-w-3xl">
-          <p className="eyebrow">Связь установлена</p>
-          <h2 className="section-title mt-5">Готов войти в Тарков?</h2>
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#83877f]">
-            Собери отряд, проверь магазин и запомни точку эвакуации. Если игры ещё нет, выбери способ покупки выше. Второго шанса может не быть.
-          </p>
-          <a
-            className="primary-button mx-auto mt-9 w-fit"
-            href="https://www.escapefromtarkov.com/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Перейти на официальный сайт
-            <Icon size={17}>
-              <path d="M5 12h14M14 7l5 5-5 5" />
-            </Icon>
-          </a>
         </div>
       </section>
 
