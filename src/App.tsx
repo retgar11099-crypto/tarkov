@@ -104,6 +104,8 @@ const buyOptions = [
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [trailerOpen, setTrailerOpen] = useState(false);
+  const [videoBuffering, setVideoBuffering] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -120,6 +122,13 @@ export default function App() {
   }, [trailerOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const openTrailer = () => {
+    setVideoBuffering(false);
+    setVideoError(false);
+    setTrailerOpen(true);
+  };
+  const trailerSrc = `${import.meta.env.BASE_URL}assets/tarkov-story-trailer-ru.mp4`;
+  const trailerPoster = `${import.meta.env.BASE_URL}assets/tarkov-trailer-poster.jpg`;
   const openFullscreen = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -237,7 +246,7 @@ export default function App() {
               </p>
             </div>
             <div className="mt-9 flex flex-wrap items-center gap-5">
-              <button className="primary-button" onClick={() => setTrailerOpen(true)}>
+              <button className="primary-button" onClick={openTrailer}>
                 <span className="grid h-8 w-8 place-items-center rounded-full border border-current">
                   <svg
                     aria-hidden="true"
@@ -262,7 +271,7 @@ export default function App() {
 
           <button
             className="trailer-shell trailer-preview group relative block w-full self-end text-left"
-            onClick={() => setTrailerOpen(true)}
+            onClick={openTrailer}
             aria-label="Узнать об игре — посмотреть сюжетный трейлер"
           >
             <div className="mb-3 flex items-center justify-between">
@@ -498,17 +507,50 @@ export default function App() {
             <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#aaa89f]">
               Escape from Tarkov 1.0 · Сюжетный трейлер на русском
             </p>
-            <div className="aspect-video overflow-hidden border border-white/15 bg-black shadow-2xl">
+            <div className="relative aspect-video overflow-hidden border border-white/15 bg-black shadow-2xl">
               <video
                 ref={videoRef}
                 className="h-full w-full"
-                src={`${import.meta.env.BASE_URL}assets/tarkov-story-trailer-ru.mp4`}
+                src={trailerSrc}
+                poster={trailerPoster}
                 controls
-                autoPlay
                 playsInline
+                preload="metadata"
+                onWaiting={() => setVideoBuffering(true)}
+                onStalled={() => setVideoBuffering(true)}
+                onCanPlay={() => setVideoBuffering(false)}
+                onPlaying={() => setVideoBuffering(false)}
+                onError={() => {
+                  setVideoBuffering(false);
+                  setVideoError(true);
+                }}
               >
                 Ваш браузер не поддерживает воспроизведение видео.
               </video>
+              {videoBuffering && !videoError && (
+                <div className="pointer-events-none absolute inset-0 grid place-items-center bg-black/35">
+                  <span className="border border-white/20 bg-black/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#e5e0d2]">
+                    Загрузка видео
+                  </span>
+                </div>
+              )}
+              {videoError && (
+                <div className="absolute inset-0 grid place-items-center bg-black/85 p-6 text-center">
+                  <div>
+                    <p className="text-sm leading-6 text-[#d7d4c8]">
+                      Видео не загрузилось. Проверь соединение или открой файл отдельно.
+                    </p>
+                    <a
+                      className="mt-4 inline-flex border border-[#b6aa75] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#b6aa75] transition-colors hover:bg-[#b6aa75] hover:text-[#111310]"
+                      href={trailerSrc}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Открыть видео
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
             <div className="mt-3 flex items-center justify-between gap-4">
               <p className="text-[9px] uppercase tracking-[0.15em] text-[#656862]">
