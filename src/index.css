@@ -192,7 +192,7 @@
   background:
     linear-gradient(0deg, rgba(5, 7, 6, 0.95) 0%, rgba(5, 7, 6, 0.1) 65%),
     linear-gradient(90deg, rgba(6, 8, 7, 0.28), transparent),
-    url("/assets/tarkov-city.png") center / cover;
+    url('./assets/tarkov-city-v2.png') center / cover;
 }
 
 .preview-art::after {
@@ -268,7 +268,7 @@
 .faction-section {
   background:
     linear-gradient(90deg, rgba(9, 11, 10, 0.98), rgba(14, 17, 15, 0.9)),
-    url("/assets/tarkov-city.png") center 62% / cover;
+    url('./assets/tarkov-city-v2.png') center 62% / cover;
 }
 
 .faction-card {
@@ -305,7 +305,7 @@
   .hero {
     background-image:
       linear-gradient(0deg, #0b0d0c 0%, rgba(8, 10, 9, 0.74) 56%, rgba(8, 10, 9, 0.45) 100%),
-      url("/assets/tarkov-city.png");
+      url('./assets/tarkov-city-v2.png');
     background-position: 62% center;
   }
 }

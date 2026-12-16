@@ -19,8 +19,8 @@ const Icon = ({ children, size = 20 }: { children: React.ReactNode; size?: numbe
 const features = [
   {
     number: "01",
-    title: "Р РёСЃРє вЂ” СЌС‚Рѕ РІС‹Р±РѕСЂ",
-    text: "РљР°Р¶РґР°СЏ РІС‹Р»Р°Р·РєР° РЅР°С‡РёРЅР°РµС‚СЃСЏ СЃ СЂРµС€РµРЅРёСЏ: С‡С‚Рѕ РІР·СЏС‚СЊ СЃ СЃРѕР±РѕР№ Рё С‡РµРј С‚С‹ РіРѕС‚РѕРІ СЂРёСЃРєРЅСѓС‚СЊ СЂР°РґРё РґРѕР±С‹С‡Рё.",
+    title: "Риск — это выбор",
+    text: "Каждая вылазка начинается с решения: что взять с собой и чем ты готов рискнуть ради добычи.",
     icon: (
       <Icon size={28}>
         <path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z" />
@@ -30,8 +30,8 @@ const features = [
   },
   {
     number: "02",
-    title: "РЎР»С‹С€Р°С‚СЊ СЂР°РЅСЊС€Рµ",
-    text: "РЁР°РіРё Р·Р° СЃС‚РµРЅРѕР№, С‰РµР»С‡РѕРє Р·Р°С‚РІРѕСЂР°, РґР°Р»С‘РєР°СЏ РѕС‡РµСЂРµРґСЊ вЂ” РёРЅС„РѕСЂРјР°С†РёСЏ Р·РґРµСЃСЊ С†РµРЅРЅРµРµ РїР°С‚СЂРѕРЅРѕРІ.",
+    title: "Слышать раньше",
+    text: "Шаги за стеной, щелчок затвора, далёкая очередь — информация здесь ценнее патронов.",
     icon: (
       <Icon size={28}>
         <path d="M4 14c2.5-4 5-6 8-6 4 0 7 3 8 7" />
@@ -42,8 +42,8 @@ const features = [
   },
   {
     number: "03",
-    title: "Р’С‹Р№С‚Рё Р¶РёРІС‹Рј",
-    text: "РџРѕР±РµРґР° вЂ” РЅРµ С‡РёСЃР»Рѕ СѓР±РёР№СЃС‚РІ. РќР°Р№РґРё С‚РѕС‡РєСѓ СЌРІР°РєСѓР°С†РёРё Рё РІС‹РЅРµСЃРё С‚Рѕ, Р·Р° С‡РµРј РїСЂРёС€С‘Р».",
+    title: "Выйти живым",
+    text: "Победа — не число убийств. Найди точку эвакуации и вынеси то, за чем пришёл.",
     icon: (
       <Icon size={28}>
         <path d="M14 4h6v6M20 4l-8 8" />
@@ -113,30 +113,30 @@ export default function App() {
 
           <div className="hidden items-center gap-9 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b4b2a9] lg:flex">
             <a className="nav-link" href="#world">
-              Рћ РјРёСЂРµ
+              О мире
             </a>
             <a className="nav-link" href="#principles">
-              РџСЂР°РІРёР»Р° РІС‹Р¶РёРІР°РЅРёСЏ
+              Правила выживания
             </a>
             <a className="nav-link" href="#factions">
-              Р¤СЂР°РєС†РёРё
+              Фракции
             </a>
           </div>
 
           <div className="hidden items-center gap-5 lg:flex">
             <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[#8c8e85]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#9da66c] shadow-[0_0_8px_#9da66c]" />
-              РЎРµСЂРІРµСЂР° Р°РєС‚РёРІРЅС‹
+              Сервера активны
             </span>
             <a href="#raid" className="cut-button">
-              Р’РѕР№С‚Рё РІ СЂРµР№Рґ
+              Войти в рейд
             </a>
           </div>
 
           <button
             className="grid h-11 w-11 place-items-center border border-white/15 text-[#ddd9cc] lg:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Р—Р°РєСЂС‹С‚СЊ РјРµРЅСЋ" : "РћС‚РєСЂС‹С‚СЊ РјРµРЅСЋ"}
+            aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={menuOpen}
           >
             <Icon>
@@ -157,16 +157,16 @@ export default function App() {
           <div className="absolute inset-x-0 top-24 z-40 border-y border-white/10 bg-[#0b0d0c]/95 p-6 backdrop-blur-xl lg:hidden">
             <div className="flex flex-col gap-5 text-sm font-semibold uppercase tracking-[0.16em]">
               <a href="#world" onClick={closeMenu}>
-                Рћ РјРёСЂРµ
+                О мире
               </a>
               <a href="#principles" onClick={closeMenu}>
-                РџСЂР°РІРёР»Р° РІС‹Р¶РёРІР°РЅРёСЏ
+                Правила выживания
               </a>
               <a href="#factions" onClick={closeMenu}>
-                Р¤СЂР°РєС†РёРё
+                Фракции
               </a>
               <a href="#raid" onClick={closeMenu} className="text-[#c4a96a]">
-                Р’РѕР№С‚Рё РІ СЂРµР№Рґ
+                Войти в рейд
               </a>
             </div>
           </div>
@@ -174,15 +174,15 @@ export default function App() {
 
         <div className="relative z-20 mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 pb-24 pt-14 md:px-10 lg:grid-cols-[0.83fr_1.17fr] lg:items-end lg:gap-16 lg:px-14 lg:pb-28 lg:pt-24">
           <div className="max-w-[620px]">
-            <p className="eyebrow mb-5">РќРѕСЂРІРёРЅСЃРєР°СЏ РѕР±Р»Р°СЃС‚СЊ В· 2028</p>
+            <p className="eyebrow mb-5">Норвинская область · 2028</p>
             <h1 className="tarkov-title">
               <span>Escape from</span>
               Tarkov
             </h1>
             <div className="mt-6 flex max-w-[500px] items-start gap-4 border-l border-[#a8a170]/50 pl-5">
               <p className="text-[15px] leading-7 text-[#bab9b1] md:text-base">
-                Р“РѕСЂРѕРґ Р·Р°РїРµСЂС‚. РЎРІСЏР·Рё РЅРµС‚. Р—Р°РєРѕРЅ Р±РѕР»СЊС€Рµ РЅРµ РґРµР№СЃС‚РІСѓРµС‚. РўРІРѕР№ РµРґРёРЅСЃС‚РІРµРЅРЅС‹Р№ РїСЂРёРєР°Р· вЂ”
-                РІС‹Р±СЂР°С‚СЊСЃСЏ.
+                Город заперт. Связи нет. Закон больше не действует. Твой единственный приказ —
+                выбраться.
               </p>
             </div>
             <div className="mt-9 flex flex-wrap items-center gap-5">
@@ -198,10 +198,10 @@ export default function App() {
                     <path d="M10 6 0 12V0l10 6Z" />
                   </svg>
                 </span>
-                РЈР·РЅР°С‚СЊ РѕР± РёРіСЂРµ
+                Узнать об игре
               </button>
               <span className="text-[10px] uppercase tracking-[0.17em] text-[#85877f]">
-                РЎСЋР¶РµС‚РЅС‹Р№ С‚СЂРµР№Р»РµСЂ В· RU
+                Сюжетный трейлер · RU
               </span>
             </div>
           </div>
@@ -209,12 +209,12 @@ export default function App() {
           <button
             className="trailer-shell trailer-preview group relative block w-full self-end text-left"
             onClick={() => setTrailerOpen(true)}
-            aria-label="РЈР·РЅР°С‚СЊ РѕР± РёРіСЂРµ вЂ” РїРѕСЃРјРѕС‚СЂРµС‚СЊ СЃСЋР¶РµС‚РЅС‹Р№ С‚СЂРµР№Р»РµСЂ"
+            aria-label="Узнать об игре — посмотреть сюжетный трейлер"
           >
             <div className="mb-3 flex items-center justify-between">
               <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#c7c3b5]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#a81f18]" />
-                РЎСЋР¶РµС‚РЅР°СЏ Р»РёРЅРёСЏ
+                Сюжетная линия
               </p>
               <p className="text-[9px] uppercase tracking-[0.15em] text-[#777a73]">03:40 / RU</p>
             </div>
@@ -235,7 +235,7 @@ export default function App() {
                   Escape from Tarkov 1.0
                 </p>
                 <p className="mt-2 font-['Oswald'] text-2xl font-semibold uppercase tracking-[0.02em] text-[#e2ded1] md:text-3xl">
-                  РџРѕСЃРјРѕС‚СЂРµС‚СЊ С‚СЂРµР№Р»РµСЂ
+                  Посмотреть трейлер
                 </p>
               </div>
             </div>
@@ -243,7 +243,7 @@ export default function App() {
               <Icon size={13}>
                 <path d="M8 5v14l11-7L8 5Z" />
               </Icon>
-              РќР°Р¶РјРёС‚Рµ, С‡С‚РѕР±С‹ РЅР°С‡Р°С‚СЊ РїСЂРѕСЃРјРѕС‚СЂ
+              Нажмите, чтобы начать просмотр
             </p>
           </button>
         </div>
@@ -252,7 +252,7 @@ export default function App() {
           href="#world"
           className="absolute bottom-8 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-[#777a73] xl:flex"
         >
-          РСЃСЃР»РµРґРѕРІР°С‚СЊ
+          Исследовать
           <span className="h-7 w-px bg-gradient-to-b from-[#85877b] to-transparent" />
         </a>
       </section>
@@ -264,26 +264,26 @@ export default function App() {
         <div className="grid-lines absolute inset-0 opacity-30" />
         <div className="relative mx-auto grid max-w-[1320px] gap-16 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="eyebrow">Р—Р°РєСЂС‹С‚Р°СЏ С‚РµСЂСЂРёС‚РѕСЂРёСЏ</p>
+            <p className="eyebrow">Закрытая территория</p>
             <h2 className="section-title mt-4">
-              РЈ РіРѕСЂРѕРґР°
+              У города
               <br />
-              РЅРµС‚ РІС‹С…РѕРґР°
+              нет выхода
             </h2>
           </div>
           <div className="grid gap-10 md:grid-cols-2">
             <p className="text-lg leading-8 text-[#c4c2b9]">
-              РџРѕСЃР»Рµ РїРѕР»РёС‚РёС‡РµСЃРєРѕРіРѕ СЃРєР°РЅРґР°Р»Р° РўР°СЂРєРѕРІ РѕРєР°Р·Р°Р»СЃСЏ РѕС‚СЂРµР·Р°РЅ РѕС‚ РІРЅРµС€РЅРµРіРѕ РјРёСЂР°. Р’РѕРµРЅРЅС‹Рµ РѕС†РµРїРёР»Рё
-              РіСЂР°РЅРёС†С‹, Р° РІРЅСѓС‚СЂРё РЅР°С‡Р°Р»Р°СЃСЊ РІРѕР№РЅР° С‡Р°СЃС‚РЅС‹С… РєРѕРјРїР°РЅРёР№.
+              После политического скандала Тарков оказался отрезан от внешнего мира. Военные оцепили
+              границы, а внутри началась война частных компаний.
             </p>
             <div className="border-l border-white/10 pl-6 text-sm leading-7 text-[#858981]">
               <p>
-                Р—РґРµСЃСЊ РЅРµС‚ РїСЂРёРІС‹С‡РЅС‹С… РїСЂР°РІРёР». РЎРѕР±РёСЂР°Р№ СЃРЅР°СЂСЏР¶РµРЅРёРµ, РёР·СѓС‡Р°Р№ РјР°СЂС€СЂСѓС‚С‹ Рё РїРѕРјРЅРё: Р»СЋР±Р°СЏ
-                РѕС€РёР±РєР° РјРѕР¶РµС‚ СЃС‚РѕРёС‚СЊ РІСЃРµРіРѕ.
+                Здесь нет привычных правил. Собирай снаряжение, изучай маршруты и помни: любая
+                ошибка может стоить всего.
               </p>
               <div className="mt-7 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#b3a46d]">
                 <span className="block h-px w-8 bg-current" />
-                РўР°СЂРєРѕРІ РЅРµ РїСЂРѕС‰Р°РµС‚
+                Тарков не прощает
               </div>
             </div>
           </div>
@@ -294,11 +294,11 @@ export default function App() {
         <div className="mx-auto max-w-[1320px]">
           <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow">РџРµСЂРµРґ РІС‹С…РѕРґРѕРј</p>
-              <h2 className="section-title mt-4">РўСЂРё РїСЂР°РІРёР»Р° СЂРµР№РґР°</h2>
+              <p className="eyebrow">Перед выходом</p>
+              <h2 className="section-title mt-4">Три правила рейда</h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-[#777b74]">
-              РџРѕРґРіРѕС‚РѕРІРєР° Р·Р°РєР°РЅС‡РёРІР°РµС‚СЃСЏ РІ СѓР±РµР¶РёС‰Рµ. Р”Р°Р»СЊС€Рµ РѕСЃС‚Р°СЋС‚СЃСЏ С‚РѕР»СЊРєРѕ РёРЅСЃС‚РёРЅРєС‚ Рё С…РѕР»РѕРґРЅС‹Р№ СЂР°СЃС‡С‘С‚.
+              Подготовка заканчивается в убежище. Дальше остаются только инстинкт и холодный расчёт.
             </p>
           </div>
           <div className="grid border-l border-t border-white/10 md:grid-cols-3">
@@ -328,17 +328,17 @@ export default function App() {
         className="faction-section relative border-y border-white/10 px-5 py-24 md:px-10 lg:px-14 lg:py-32"
       >
         <div className="relative z-10 mx-auto max-w-[1320px]">
-          <p className="eyebrow">Р’С‹Р±РµСЂРё СЃС‚РѕСЂРѕРЅСѓ</p>
+          <p className="eyebrow">Выбери сторону</p>
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <article className="faction-card">
               <span className="faction-code">BEAR</span>
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#9d976e]">Р РѕСЃСЃРёСЏ</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[#9d976e]">Россия</p>
                 <h3 className="mt-2 text-3xl font-bold uppercase tracking-tight">
-                  Р‘РѕРµРІР°СЏ РіСЂСѓРїРїР° BEAR
+                  Боевая группа BEAR
                 </h3>
                 <p className="mt-4 max-w-md text-sm leading-6 text-[#92948d]">
-                  РћРїС‹С‚РЅС‹Рµ Р±РѕР№С†С‹, РЅР°РЅСЏС‚С‹Рµ РґР»СЏ СЂР°СЃСЃР»РµРґРѕРІР°РЅРёСЏ РґРµСЏС‚РµР»СЊРЅРѕСЃС‚Рё РєРѕСЂРїРѕСЂР°С†РёРё TerraGroup.
+                  Опытные бойцы, нанятые для расследования деятельности корпорации TerraGroup.
                 </p>
               </div>
             </article>
@@ -346,11 +346,11 @@ export default function App() {
               <span className="faction-code">USEC</span>
               <div>
                 <p className="text-[10px] uppercase tracking-[0.2em] text-[#9d976e]">
-                  РњРµР¶РґСѓРЅР°СЂРѕРґРЅР°СЏ
+                  Международная
                 </p>
-                <h3 className="mt-2 text-3xl font-bold uppercase tracking-tight">Р“СЂСѓРїРїР° USEC</h3>
+                <h3 className="mt-2 text-3xl font-bold uppercase tracking-tight">Группа USEC</h3>
                 <p className="mt-4 max-w-md text-sm leading-6 text-[#92948d]">
-                  Р§Р°СЃС‚РЅР°СЏ РІРѕРµРЅРЅР°СЏ РєРѕРјРїР°РЅРёСЏ, РїСЂРёРєСЂС‹РІР°СЋС‰Р°СЏ РёРЅС‚РµСЂРµСЃС‹ TerraGroup РІ Р·Р°РєСЂС‹С‚РѕР№ Р·РѕРЅРµ.
+                  Частная военная компания, прикрывающая интересы TerraGroup в закрытой зоне.
                 </p>
               </div>
             </article>
@@ -360,10 +360,10 @@ export default function App() {
 
       <section id="raid" className="bg-[#0b0d0c] px-5 py-24 text-center md:px-10 lg:py-32">
         <div className="mx-auto max-w-3xl">
-          <p className="eyebrow">РЎРІСЏР·СЊ СѓСЃС‚Р°РЅРѕРІР»РµРЅР°</p>
-          <h2 className="section-title mt-5">Р“РѕС‚РѕРІ РІРѕР№С‚Рё РІ РўР°СЂРєРѕРІ?</h2>
+          <p className="eyebrow">Связь установлена</p>
+          <h2 className="section-title mt-5">Готов войти в Тарков?</h2>
           <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#83877f]">
-            РЎРѕР±РµСЂРё РѕС‚СЂСЏРґ, РїСЂРѕРІРµСЂСЊ РјР°РіР°Р·РёРЅ Рё Р·Р°РїРѕРјРЅРё С‚РѕС‡РєСѓ СЌРІР°РєСѓР°С†РёРё. Р’С‚РѕСЂРѕРіРѕ С€Р°РЅСЃР° РјРѕР¶РµС‚ РЅРµ Р±С‹С‚СЊ.
+            Собери отряд, проверь магазин и запомни точку эвакуации. Второго шанса может не быть.
           </p>
           <a
             className="primary-button mx-auto mt-9 w-fit"
@@ -371,7 +371,7 @@ export default function App() {
             target="_blank"
             rel="noreferrer"
           >
-            РџРµСЂРµР№С‚Рё РЅР° РѕС„РёС†РёР°Р»СЊРЅС‹Р№ СЃР°Р№С‚
+            Перейти на официальный сайт
             <Icon size={17}>
               <path d="M5 12h14M14 7l5 5-5 5" />
             </Icon>
@@ -381,8 +381,8 @@ export default function App() {
 
       <footer className="border-t border-white/10 bg-[#080a09] px-5 py-8 md:px-10 lg:px-14">
         <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-4 text-[9px] uppercase tracking-[0.15em] text-[#555953] sm:flex-row">
-          <span>Р¤Р°РЅР°С‚СЃРєРёР№ РєРѕРЅС†РµРїС‚ В· РќРµРѕС„РёС†РёР°Р»СЊРЅС‹Р№ СЃР°Р№С‚</span>
-          <span>Escape from Tarkov СЏРІР»СЏРµС‚СЃСЏ СЃРѕР±СЃС‚РІРµРЅРЅРѕСЃС‚СЊСЋ Battlestate Games</span>
+          <span>Фанатский концепт · Неофициальный сайт</span>
+          <span>Escape from Tarkov является собственностью Battlestate Games</span>
         </div>
       </footer>
 
@@ -391,7 +391,7 @@ export default function App() {
           className="fixed inset-0 z-50 grid place-items-center bg-black/90 p-3 backdrop-blur-md md:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label="РўСЂРµР№Р»РµСЂ Escape from Tarkov"
+          aria-label="Трейлер Escape from Tarkov"
           onMouseDown={(event) => {
             if (event.currentTarget === event.target) setTrailerOpen(false);
           }}
@@ -399,7 +399,7 @@ export default function App() {
           <button
             className="absolute right-5 top-5 grid h-11 w-11 place-items-center border border-white/20 text-white transition-colors hover:bg-white hover:text-black md:right-8 md:top-8"
             onClick={() => setTrailerOpen(false)}
-            aria-label="Р—Р°РєСЂС‹С‚СЊ С‚СЂРµР№Р»РµСЂ"
+            aria-label="Закрыть трейлер"
           >
             <Icon>
               <path d="m6 6 12 12M18 6 6 18" />
@@ -407,7 +407,7 @@ export default function App() {
           </button>
           <div className="w-full max-w-6xl">
             <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#aaa89f]">
-              Escape from Tarkov 1.0 В· РЎСЋР¶РµС‚РЅС‹Р№ С‚СЂРµР№Р»РµСЂ РЅР° СЂСѓСЃСЃРєРѕРј
+              Escape from Tarkov 1.0 · Сюжетный трейлер на русском
             </p>
             <div className="aspect-video overflow-hidden border border-white/15 bg-black shadow-2xl">
               <video
@@ -418,12 +418,12 @@ export default function App() {
                 autoPlay
                 playsInline
               >
-                Р’Р°С€ Р±СЂР°СѓР·РµСЂ РЅРµ РїРѕРґРґРµСЂР¶РёРІР°РµС‚ РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёРµ РІРёРґРµРѕ.
+                Ваш браузер не поддерживает воспроизведение видео.
               </video>
             </div>
             <div className="mt-3 flex items-center justify-between gap-4">
               <p className="text-[9px] uppercase tracking-[0.15em] text-[#656862]">
-                РќР°Р¶РјРёС‚Рµ Esc, С‡С‚РѕР±С‹ Р·Р°РєСЂС‹С‚СЊ
+                Нажмите Esc, чтобы закрыть
               </p>
               <button
                 className="flex items-center gap-2 border border-white/20 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#d8d4c8] transition-colors hover:border-[#b6aa75] hover:bg-[#b6aa75] hover:text-[#111310]"
@@ -432,7 +432,7 @@ export default function App() {
                 <Icon size={15}>
                   <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
                 </Icon>
-                РќР° РІРµСЃСЊ СЌРєСЂР°РЅ
+                На весь экран
               </button>
             </div>
           </div>
@@ -441,4 +441,3 @@ export default function App() {
     </main>
   );
 }
-
