@@ -127,7 +127,7 @@ export default function App() {
     setVideoError(false);
     setTrailerOpen(true);
   };
-  const trailerSrc = `${import.meta.env.BASE_URL}assets/tarkov-story-trailer-ru.mp4`;
+  const trailerSrc = `${import.meta.env.BASE_URL}assets/tarkov-story-trailer-ru-v2.mp4`;
   const trailerPoster = `${import.meta.env.BASE_URL}assets/tarkov-trailer-poster.jpg`;
   const openFullscreen = () => {
     const video = videoRef.current;
