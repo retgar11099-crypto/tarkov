@@ -265,6 +265,41 @@
   width: 100%;
 }
 
+.buy-card {
+  background: #0b0e0c;
+  transition: background-color 250ms ease;
+}
+
+.buy-card::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  content: "";
+  background: #9d966d;
+  transition: width 300ms ease;
+}
+
+.buy-card:hover {
+  background: #111411;
+}
+
+.buy-card:hover::after {
+  width: 100%;
+}
+
+.buy-action {
+  transition:
+    color 180ms ease,
+    gap 180ms ease;
+}
+
+.buy-action:hover {
+  gap: 12px;
+  color: #e5e0d2;
+}
+
 .faction-section {
   background:
     linear-gradient(90deg, rgba(9, 11, 10, 0.98), rgba(14, 17, 15, 0.9)),

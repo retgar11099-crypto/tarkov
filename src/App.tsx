@@ -53,6 +53,54 @@ const features = [
   },
 ];
 
+const buyOptions = [
+  {
+    tag: "01 / OFFICIAL",
+    title: "Купить на сайте",
+    market: "Магазин Battlestate",
+    text: "Официальный магазин разработчика. Все издания, ключ сразу в аккаунте и обновления без посредников.",
+    href: "https://store.battlestategames.com/",
+    action: "Перейти в магазин",
+    icon: (
+      <Icon size={28}>
+        <path d="M4 8h16v12H4V8Z" />
+        <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+        <path d="M4 13h16" />
+      </Icon>
+    ),
+  },
+  {
+    tag: "02 / STEAM",
+    title: "Купить в Steam",
+    market: "Steam Store",
+    text: "Покупка через клиент Steam, игра сразу в библиотеке. Доступны базовая версия и расширения.",
+    href: "https://store.steampowered.com/app/3932890/Escape_from_Tarkov/",
+    action: "Открыть Steam",
+    icon: (
+      <Icon size={28}>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="9" cy="12.5" r="2.5" />
+        <circle cx="15.5" cy="9" r="1.5" />
+        <path d="m10.8 14.2 6.2 3.1" />
+      </Icon>
+    ),
+  },
+  {
+    tag: "03 / PVE",
+    title: "Только PVE Zone",
+    market: "Отдельный режим",
+    text: "Если не хочешь PvP, возьми PVE Zone. Вылазки против ИИ и спокойное изучение Таркова.",
+    href: "https://store.steampowered.com/app/4091290/Escape_from_Tarkov_PVE_Zone/",
+    action: "Смотреть PVE Zone",
+    icon: (
+      <Icon size={28}>
+        <path d="M12 3 4.5 6.5v5c0 5 3 8.2 7.5 9.5 4.5-1.3 7.5-4.5 7.5-9.5v-5L12 3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </Icon>
+    ),
+  },
+];
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [trailerOpen, setTrailerOpen] = useState(false);
@@ -121,6 +169,9 @@ export default function App() {
             <a className="nav-link" href="#factions">
               Фракции
             </a>
+            <a className="nav-link" href="#buy">
+              Купить
+            </a>
           </div>
 
           <div className="hidden items-center gap-5 lg:flex">
@@ -165,6 +216,9 @@ export default function App() {
               <a href="#factions" onClick={closeMenu}>
                 Фракции
               </a>
+              <a href="#buy" onClick={closeMenu}>
+                Купить
+              </a>
               <a href="#raid" onClick={closeMenu} className="text-[#c4a96a]">
                 Войти в рейд
               </a>
@@ -200,6 +254,9 @@ export default function App() {
                 </span>
                 Узнать об игре
               </button>
+              <a href="#buy" className="cut-button">
+                Купить игру
+              </a>
               <span className="text-[10px] uppercase tracking-[0.17em] text-[#85877f]">
                 Сюжетный трейлер · RU
               </span>
@@ -358,12 +415,68 @@ export default function App() {
         </div>
       </section>
 
+      <section
+        id="buy"
+        className="relative border-y border-white/10 bg-[#0d100f] px-5 py-24 md:px-10 lg:px-14 lg:py-32"
+      >
+        <div className="grid-lines absolute inset-0 opacity-20" />
+        <div className="relative mx-auto max-w-[1320px]">
+          <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow">Где купить</p>
+              <h2 className="section-title mt-4">Выбери свой путь</h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-[#777b74]">
+              Три способа попасть в Тарков. Цены и состав изданий смотри прямо на странице магазина.
+            </p>
+          </div>
+
+          <div className="grid border-l border-t border-white/10 md:grid-cols-3">
+            {buyOptions.map((option) => (
+              <article
+                key={option.tag}
+                className="buy-card group relative flex min-h-[340px] flex-col border-b border-r border-white/10 p-7 md:p-9"
+              >
+                <div className="mb-10 flex items-start justify-between">
+                  <span className="text-[#9a946b] transition-transform duration-300 group-hover:-translate-y-1">
+                    {option.icon}
+                  </span>
+                  <span className="text-[10px] tracking-[0.18em] text-[#50534f]">{option.tag}</span>
+                </div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9d976e]">
+                  {option.market}
+                </p>
+                <h3 className="mt-2 text-2xl font-semibold uppercase tracking-[0.03em] text-[#d7d4c8]">
+                  {option.title}
+                </h3>
+                <p className="mt-4 max-w-xs text-sm leading-6 text-[#777b74]">{option.text}</p>
+                <a
+                  href={option.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="buy-action mt-auto flex items-center gap-2 pt-8 text-[10px] font-bold uppercase tracking-[0.16em] text-[#b6aa75]"
+                >
+                  {option.action}
+                  <Icon size={15}>
+                    <path d="M5 12h14M14 7l5 5-5 5" />
+                  </Icon>
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-6 text-[9px] uppercase tracking-[0.16em] text-[#555953]">
+            Сайт неофициальный. Покупка оформляется на стороннем сервисе.
+          </p>
+        </div>
+      </section>
+
       <section id="raid" className="bg-[#0b0d0c] px-5 py-24 text-center md:px-10 lg:py-32">
         <div className="mx-auto max-w-3xl">
           <p className="eyebrow">Связь установлена</p>
           <h2 className="section-title mt-5">Готов войти в Тарков?</h2>
           <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-[#83877f]">
-            Собери отряд, проверь магазин и запомни точку эвакуации. Второго шанса может не быть.
+            Собери отряд, проверь магазин и запомни точку эвакуации. Если игры ещё нет, выбери способ покупки выше. Второго шанса может не быть.
           </p>
           <a
             className="primary-button mx-auto mt-9 w-fit"
